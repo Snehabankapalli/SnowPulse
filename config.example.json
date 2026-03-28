@@ -1,0 +1,15 @@
+{
+  "account": "your-account.us-east-1",
+  "user": "your_username",
+  "warehouse": "COMPUTE_WH",
+  "database": "ANALYTICS",
+
+  "password": "your_password",
+
+  "theme": "ocean",
+  "text_color": "cyan",
+
+  "credit_limit": 100,
+
+  "dashboard_refresh": 15
+}

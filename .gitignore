@@ -1,0 +1,23 @@
+# SnowPulse — never commit credentials
+~/.snowpulse/config.json
+~/.snowpulse/cache.json
+
+# Local config
+config.json
+*.p8
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# OS
+.DS_Store
+Thumbs.db
