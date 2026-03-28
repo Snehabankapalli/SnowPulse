@@ -1,50 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 480" width="860" height="480">
-  <defs>
-    <style>
-      .t  { font-family: 'JetBrains Mono','Cascadia Code','Fira Code','Courier New',monospace; font-size: 13px; }
-      .b  { font-weight: bold; }
 
-      /* Scene fade-in / fade-out — 21 s total loop */
-      .s1 { animation: s1 21s ease-in-out infinite; }
-      .s2 { animation: s2 21s ease-in-out infinite; }
-      .s3 { animation: s3 21s ease-in-out infinite; }
-
-      @keyframes s1 {
-        0%   { opacity: 0; }
-        3%   { opacity: 1; }
-        30%  { opacity: 1; }
-        33%  { opacity: 0; }
-        100% { opacity: 0; }
-      }
-      @keyframes s2 {
-        0%,33%  { opacity: 0; }
-        36%     { opacity: 1; }
-        63%     { opacity: 1; }
-        66%     { opacity: 0; }
-        100%    { opacity: 0; }
-      }
-      @keyframes s3 {
-        0%,66%  { opacity: 0; }
-        69%     { opacity: 1; }
-        97%     { opacity: 1; }
-        100%    { opacity: 0; }
-      }
-
-      /* Blinking block cursor */
-      .cur { animation: blink 1s step-end infinite; }
-      @keyframes blink {
-        0%,49% { opacity: 1; }
-        50%,100% { opacity: 0; }
-      }
-    </style>
-  </defs>
-
-  <!-- ── Window shell ─────────────────────────────────────────────────────── -->
+  <!-- terminal window -->
   <rect width="860" height="480" rx="10" fill="#1e1e2e" stroke="#3a3a5c" stroke-width="1.5"/>
-
-  <!-- header bar -->
   <rect width="860" height="40" rx="10" fill="#2a2a3e"/>
-  <rect y="20"  width="860" height="20" fill="#2a2a3e"/>
+  <rect y="20" width="860" height="20" fill="#2a2a3e"/>
 
   <!-- traffic-light dots -->
   <circle cx="22" cy="20" r="6" fill="#ff5555"/>
@@ -52,188 +11,205 @@
   <circle cx="66" cy="20" r="6" fill="#50fa7b"/>
 
   <!-- window title -->
-  <text x="430" y="25" text-anchor="middle" class="t" font-size="12" fill="#6272a4">❄  SnowPulse — Snowflake status bar for your terminal</text>
+  <text x="430" y="25" text-anchor="middle"
+        font-family="'Courier New',monospace" font-size="12" fill="#6272a4">SnowPulse - Snowflake status bar for your terminal</text>
 
-  <!-- ── SCENE 1 : status bar + theme switch ─────────────────────────────── -->
-  <g class="s1">
+  <!-- ══ SCENE 1  0-7 s : status bar + theme switch ══════════════════════ -->
+  <g opacity="0">
+    <animate attributeName="opacity" dur="21s" repeatCount="indefinite"
+             values="0;1;1;0;0" keyTimes="0;0.03;0.30;0.33;1"/>
 
-    <!-- $ snowpulse -->
-    <text class="t" y="72">
+    <text y="72" font-family="'JetBrains Mono','Courier New',monospace" font-size="13">
       <tspan x="24" fill="#bd93f9">$</tspan><tspan fill="#f8f8f2"> snowpulse</tspan>
     </text>
 
-    <!-- output — default (green) theme -->
-    <text class="t b" y="94">
-      <tspan x="24" fill="#8be9fd">❄</tspan>
+    <!-- default / green theme -->
+    <text y="94" font-family="'JetBrains Mono','Courier New',monospace"
+          font-size="13" font-weight="bold">
+      <tspan x="24" fill="#8be9fd">&#x2744;</tspan>
       <tspan fill="#f8f8f2">  PROD_WH </tspan>
-      <tspan fill="#50fa7b">●</tspan>
-      <tspan fill="#6272a4">  │  </tspan>
+      <tspan fill="#50fa7b">&#x25CF;</tspan>
+      <tspan fill="#6272a4">  &#x2502;  </tspan>
       <tspan fill="#f8f8f2">Credits </tspan>
-      <tspan fill="#50fa7b">━━━━━</tspan><tspan fill="#6272a4">╌╌╌</tspan>
+      <tspan fill="#50fa7b">&#x2501;&#x2501;&#x2501;&#x2501;&#x2501;</tspan>
+      <tspan fill="#6272a4">&#x254C;&#x254C;&#x254C;</tspan>
       <tspan fill="#f8f8f2">  12.4/50cr</tspan>
-      <tspan fill="#6272a4">  │  </tspan>
+      <tspan fill="#6272a4">  &#x2502;  </tspan>
       <tspan fill="#f1fa8c">3 running</tspan>
     </text>
 
-    <!-- $ snowpulse --theme ocean -->
-    <text class="t" y="138">
+    <text y="138" font-family="'JetBrains Mono','Courier New',monospace" font-size="13">
       <tspan x="24" fill="#bd93f9">$</tspan><tspan fill="#f8f8f2"> snowpulse --theme ocean</tspan>
     </text>
-    <text class="t" y="160">
+    <text y="160" font-family="'JetBrains Mono','Courier New',monospace" font-size="13">
       <tspan x="24" fill="#f8f8f2">Theme set to </tspan>
       <tspan fill="#f8f8f2" font-weight="bold">ocean</tspan>
-      <tspan fill="#6272a4"> — Cool cyan → blue → magenta</tspan>
+      <tspan fill="#6272a4"> - Cool cyan, blue, magenta</tspan>
     </text>
 
-    <!-- $ snowpulse -->
-    <text class="t" y="182">
+    <text y="182" font-family="'JetBrains Mono','Courier New',monospace" font-size="13">
       <tspan x="24" fill="#bd93f9">$</tspan><tspan fill="#f8f8f2"> snowpulse</tspan>
     </text>
 
-    <!-- output — ocean theme (cyan) -->
-    <text class="t b" y="204">
-      <tspan x="24" fill="#8be9fd">❄</tspan>
+    <!-- ocean / cyan theme -->
+    <text y="204" font-family="'JetBrains Mono','Courier New',monospace"
+          font-size="13" font-weight="bold">
+      <tspan x="24" fill="#8be9fd">&#x2744;</tspan>
       <tspan fill="#f8f8f2">  PROD_WH </tspan>
-      <tspan fill="#50fa7b">●</tspan>
-      <tspan fill="#6272a4">  │  </tspan>
+      <tspan fill="#50fa7b">&#x25CF;</tspan>
+      <tspan fill="#6272a4">  &#x2502;  </tspan>
       <tspan fill="#f8f8f2">Credits </tspan>
-      <tspan fill="#8be9fd">━━━━━</tspan><tspan fill="#6272a4">╌╌╌</tspan>
+      <tspan fill="#8be9fd">&#x2501;&#x2501;&#x2501;&#x2501;&#x2501;</tspan>
+      <tspan fill="#6272a4">&#x254C;&#x254C;&#x254C;</tspan>
       <tspan fill="#f8f8f2">  12.4/50cr</tspan>
-      <tspan fill="#6272a4">  │  </tspan>
+      <tspan fill="#6272a4">  &#x2502;  </tspan>
       <tspan fill="#f1fa8c">3 running</tspan>
     </text>
 
-    <!-- Claude Code hint -->
-    <text class="t" y="248" x="24" fill="#6272a4">💡  Paste command into Claude Code → Settings → statusLine</text>
+    <text y="248" font-family="'JetBrains Mono','Courier New',monospace"
+          font-size="13" fill="#6272a4">
+      <tspan x="24">Tip: Settings -&gt; statusLine -&gt; "python ~/.snowpulse/snowpulse_status.py"</tspan>
+    </text>
 
-    <!-- prompt + cursor -->
-    <text class="t" y="292"><tspan x="24" fill="#bd93f9">$ </tspan></text>
-    <rect class="cur" x="40" y="279" width="8" height="14" fill="#f8f8f2"/>
+    <text y="292" font-family="'JetBrains Mono','Courier New',monospace" font-size="13">
+      <tspan x="24" fill="#bd93f9">$ </tspan>
+    </text>
+    <rect x="40" y="279" width="8" height="14" fill="#f8f8f2">
+      <animate attributeName="opacity" dur="1s" repeatCount="indefinite"
+               values="1;1;0;0" keyTimes="0;0.49;0.5;1"/>
+    </rect>
   </g>
 
-  <!-- ── SCENE 2 : --show-themes ──────────────────────────────────────────── -->
-  <g class="s2">
+  <!-- ══ SCENE 2  7-14 s : --show-themes ════════════════════════════════ -->
+  <g opacity="0">
+    <animate attributeName="opacity" dur="21s" repeatCount="indefinite"
+             values="0;0;1;1;0;0" keyTimes="0;0.33;0.36;0.63;0.66;1"/>
 
-    <text class="t" y="72">
+    <text y="72" font-family="'JetBrains Mono','Courier New',monospace" font-size="13">
       <tspan x="24" fill="#bd93f9">$</tspan><tspan fill="#f8f8f2"> snowpulse --show-themes</tspan>
     </text>
-    <text class="t b" y="116" x="24" fill="#f8f8f2">SnowPulse themes:</text>
+    <text y="116" x="24" font-family="'JetBrains Mono','Courier New',monospace"
+          font-size="13" font-weight="bold" fill="#f8f8f2">SnowPulse themes:</text>
 
-    <!-- default -->
-    <text class="t" y="160">
+    <text y="160" font-family="'JetBrains Mono','Courier New',monospace" font-size="13">
       <tspan x="24" fill="#f8f8f2" font-weight="bold">default  </tspan>
-      <tspan fill="#6272a4">Classic green→yellow→red    </tspan>
-      <tspan fill="#50fa7b">━━━━━</tspan><tspan fill="#6272a4">╌╌ </tspan>
-      <tspan fill="#f1fa8c">━━━━━</tspan><tspan fill="#6272a4">╌╌ </tspan>
-      <tspan fill="#ff5555">━━━━━━━</tspan>
+      <tspan fill="#6272a4">Classic green-yellow-red    </tspan>
+      <tspan fill="#50fa7b">&#x2501;&#x2501;&#x2501;&#x2501;&#x2501;</tspan><tspan fill="#6272a4">&#x254C;&#x254C; </tspan>
+      <tspan fill="#f1fa8c">&#x2501;&#x2501;&#x2501;&#x2501;&#x2501;</tspan><tspan fill="#6272a4">&#x254C;&#x254C; </tspan>
+      <tspan fill="#ff5555">&#x2501;&#x2501;&#x2501;&#x2501;&#x2501;&#x2501;&#x2501;</tspan>
     </text>
-    <!-- ocean -->
-    <text class="t" y="182">
+    <text y="182" font-family="'JetBrains Mono','Courier New',monospace" font-size="13">
       <tspan x="24" fill="#f8f8f2" font-weight="bold">ocean    </tspan>
-      <tspan fill="#6272a4">Cool cyan→blue→magenta      </tspan>
-      <tspan fill="#8be9fd">━━━━━</tspan><tspan fill="#6272a4">╌╌ </tspan>
-      <tspan fill="#6be5fd">━━━━━</tspan><tspan fill="#6272a4">╌╌ </tspan>
-      <tspan fill="#ff79c6">━━━━━━━</tspan>
+      <tspan fill="#6272a4">Cool cyan-blue-magenta      </tspan>
+      <tspan fill="#8be9fd">&#x2501;&#x2501;&#x2501;&#x2501;&#x2501;</tspan><tspan fill="#6272a4">&#x254C;&#x254C; </tspan>
+      <tspan fill="#6be5fd">&#x2501;&#x2501;&#x2501;&#x2501;&#x2501;</tspan><tspan fill="#6272a4">&#x254C;&#x254C; </tspan>
+      <tspan fill="#ff79c6">&#x2501;&#x2501;&#x2501;&#x2501;&#x2501;&#x2501;&#x2501;</tspan>
     </text>
-    <!-- sunset -->
-    <text class="t" y="204">
+    <text y="204" font-family="'JetBrains Mono','Courier New',monospace" font-size="13">
       <tspan x="24" fill="#f8f8f2" font-weight="bold">sunset   </tspan>
-      <tspan fill="#6272a4">Warm yellow→orange→red      </tspan>
-      <tspan fill="#f1fa8c">━━━━━</tspan><tspan fill="#6272a4">╌╌ </tspan>
-      <tspan fill="#ffb86c">━━━━━</tspan><tspan fill="#6272a4">╌╌ </tspan>
-      <tspan fill="#ff5555">━━━━━━━</tspan>
+      <tspan fill="#6272a4">Warm yellow-orange-red      </tspan>
+      <tspan fill="#f1fa8c">&#x2501;&#x2501;&#x2501;&#x2501;&#x2501;</tspan><tspan fill="#6272a4">&#x254C;&#x254C; </tspan>
+      <tspan fill="#ffb86c">&#x2501;&#x2501;&#x2501;&#x2501;&#x2501;</tspan><tspan fill="#6272a4">&#x254C;&#x254C; </tspan>
+      <tspan fill="#ff5555">&#x2501;&#x2501;&#x2501;&#x2501;&#x2501;&#x2501;&#x2501;</tspan>
     </text>
-    <!-- ember -->
-    <text class="t" y="226">
+    <text y="226" font-family="'JetBrains Mono','Courier New',monospace" font-size="13">
       <tspan x="24" fill="#f8f8f2" font-weight="bold">ember    </tspan>
-      <tspan fill="#6272a4">Gold→hot orange→bright red  </tspan>
-      <tspan fill="#f1fa8c">━━━━━</tspan><tspan fill="#6272a4">╌╌ </tspan>
-      <tspan fill="#ffb86c">━━━━━</tspan><tspan fill="#6272a4">╌╌ </tspan>
-      <tspan fill="#ff5555">━━━━━━━</tspan>
+      <tspan fill="#6272a4">Gold-hot orange-bright red  </tspan>
+      <tspan fill="#f1fa8c">&#x2501;&#x2501;&#x2501;&#x2501;&#x2501;</tspan><tspan fill="#6272a4">&#x254C;&#x254C; </tspan>
+      <tspan fill="#ffb86c">&#x2501;&#x2501;&#x2501;&#x2501;&#x2501;</tspan><tspan fill="#6272a4">&#x254C;&#x254C; </tspan>
+      <tspan fill="#ff5555">&#x2501;&#x2501;&#x2501;&#x2501;&#x2501;&#x2501;&#x2501;</tspan>
     </text>
-    <!-- frost -->
-    <text class="t" y="248">
+    <text y="248" font-family="'JetBrains Mono','Courier New',monospace" font-size="13">
       <tspan x="24" fill="#f8f8f2" font-weight="bold">frost    </tspan>
-      <tspan fill="#6272a4">Icy cyan→steel blue→white   </tspan>
-      <tspan fill="#8be9fd">━━━━━</tspan><tspan fill="#6272a4">╌╌ </tspan>
-      <tspan fill="#6be5fd">━━━━━</tspan><tspan fill="#6272a4">╌╌ </tspan>
-      <tspan fill="#f8f8f2">━━━━━━━</tspan>
+      <tspan fill="#6272a4">Icy cyan-steel blue-white   </tspan>
+      <tspan fill="#8be9fd">&#x2501;&#x2501;&#x2501;&#x2501;&#x2501;</tspan><tspan fill="#6272a4">&#x254C;&#x254C; </tspan>
+      <tspan fill="#6be5fd">&#x2501;&#x2501;&#x2501;&#x2501;&#x2501;</tspan><tspan fill="#6272a4">&#x254C;&#x254C; </tspan>
+      <tspan fill="#f8f8f2">&#x2501;&#x2501;&#x2501;&#x2501;&#x2501;&#x2501;&#x2501;</tspan>
     </text>
-    <!-- neon -->
-    <text class="t" y="270">
+    <text y="270" font-family="'JetBrains Mono','Courier New',monospace" font-size="13">
       <tspan x="24" fill="#f8f8f2" font-weight="bold">neon     </tspan>
-      <tspan fill="#6272a4">Vivid green→yellow→red      </tspan>
-      <tspan fill="#50fa7b">━━━━━</tspan><tspan fill="#6272a4">╌╌ </tspan>
-      <tspan fill="#f1fa8c">━━━━━</tspan><tspan fill="#6272a4">╌╌ </tspan>
-      <tspan fill="#ff5555">━━━━━━━</tspan>
+      <tspan fill="#6272a4">Vivid green-yellow-red      </tspan>
+      <tspan fill="#50fa7b">&#x2501;&#x2501;&#x2501;&#x2501;&#x2501;</tspan><tspan fill="#6272a4">&#x254C;&#x254C; </tspan>
+      <tspan fill="#f1fa8c">&#x2501;&#x2501;&#x2501;&#x2501;&#x2501;</tspan><tspan fill="#6272a4">&#x254C;&#x254C; </tspan>
+      <tspan fill="#ff5555">&#x2501;&#x2501;&#x2501;&#x2501;&#x2501;&#x2501;&#x2501;</tspan>
     </text>
-    <!-- candy -->
-    <text class="t" y="292">
+    <text y="292" font-family="'JetBrains Mono','Courier New',monospace" font-size="13">
       <tspan x="24" fill="#f8f8f2" font-weight="bold">candy    </tspan>
-      <tspan fill="#6272a4">Hot pink→purple→bright cyan </tspan>
-      <tspan fill="#ff79c6">━━━━━</tspan><tspan fill="#6272a4">╌╌ </tspan>
-      <tspan fill="#bd93f9">━━━━━</tspan><tspan fill="#6272a4">╌╌ </tspan>
-      <tspan fill="#8be9fd">━━━━━━━</tspan>
+      <tspan fill="#6272a4">Hot pink-purple-bright cyan </tspan>
+      <tspan fill="#ff79c6">&#x2501;&#x2501;&#x2501;&#x2501;&#x2501;</tspan><tspan fill="#6272a4">&#x254C;&#x254C; </tspan>
+      <tspan fill="#bd93f9">&#x2501;&#x2501;&#x2501;&#x2501;&#x2501;</tspan><tspan fill="#6272a4">&#x254C;&#x254C; </tspan>
+      <tspan fill="#8be9fd">&#x2501;&#x2501;&#x2501;&#x2501;&#x2501;&#x2501;&#x2501;</tspan>
     </text>
-    <!-- mono -->
-    <text class="t" y="314">
+    <text y="314" font-family="'JetBrains Mono','Courier New',monospace" font-size="13">
       <tspan x="24" fill="#f8f8f2" font-weight="bold">mono     </tspan>
       <tspan fill="#6272a4">Minimal greyscale           </tspan>
-      <tspan fill="#888888">━━━━━</tspan><tspan fill="#6272a4">╌╌ </tspan>
-      <tspan fill="#888888">━━━━━</tspan><tspan fill="#6272a4">╌╌ </tspan>
-      <tspan fill="#888888">━━━━━━━</tspan>
+      <tspan fill="#888888">&#x2501;&#x2501;&#x2501;&#x2501;&#x2501;</tspan><tspan fill="#6272a4">&#x254C;&#x254C; </tspan>
+      <tspan fill="#888888">&#x2501;&#x2501;&#x2501;&#x2501;&#x2501;</tspan><tspan fill="#6272a4">&#x254C;&#x254C; </tspan>
+      <tspan fill="#888888">&#x2501;&#x2501;&#x2501;&#x2501;&#x2501;&#x2501;&#x2501;</tspan>
     </text>
 
-    <!-- prompt + cursor -->
-    <text class="t" y="358"><tspan x="24" fill="#bd93f9">$ </tspan></text>
-    <rect class="cur" x="40" y="345" width="8" height="14" fill="#f8f8f2"/>
+    <text y="358" font-family="'JetBrains Mono','Courier New',monospace" font-size="13">
+      <tspan x="24" fill="#bd93f9">$ </tspan>
+    </text>
+    <rect x="40" y="345" width="8" height="14" fill="#f8f8f2">
+      <animate attributeName="opacity" dur="1s" repeatCount="indefinite"
+               values="1;1;0;0" keyTimes="0;0.49;0.5;1"/>
+    </rect>
   </g>
 
-  <!-- ── SCENE 3 : --dashboard ────────────────────────────────────────────── -->
-  <g class="s3">
+  <!-- ══ SCENE 3  14-21 s : --dashboard ═════════════════════════════════ -->
+  <g opacity="0">
+    <animate attributeName="opacity" dur="21s" repeatCount="indefinite"
+             values="0;0;1;1;0" keyTimes="0;0.66;0.69;0.97;1"/>
 
-    <text class="t" y="72">
+    <text y="72" font-family="'JetBrains Mono','Courier New',monospace" font-size="13">
       <tspan x="24" fill="#bd93f9">$</tspan><tspan fill="#f8f8f2"> snowpulse --dashboard</tspan>
     </text>
-    <text class="t" y="94" x="24" fill="#6272a4">SnowPulse dashboard — refreshing every 15s.  Ctrl+C to exit.</text>
+    <text y="94" x="24" font-family="'JetBrains Mono','Courier New',monospace"
+          font-size="13" fill="#6272a4">SnowPulse dashboard - refreshing every 15s.  Ctrl+C to exit.</text>
 
-    <!-- dashboard panel -->
-    <text class="t b" y="138">
-      <tspan x="24" fill="#8be9fd">❄  SnowPulse</tspan>
+    <text y="138" font-family="'JetBrains Mono','Courier New',monospace"
+          font-size="13" font-weight="bold">
+      <tspan x="24" fill="#8be9fd">&#x2744;  SnowPulse</tspan>
       <tspan fill="#6272a4">  14:23:07</tspan>
     </text>
-    <text class="t" y="160" x="24" fill="#6272a4">──────────────────────────────────────────────────</text>
+    <text y="160" x="24" font-family="'JetBrains Mono','Courier New',monospace"
+          font-size="13" fill="#6272a4">&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;</text>
 
-    <text class="t" y="204">
+    <text y="204" font-family="'JetBrains Mono','Courier New',monospace" font-size="13">
       <tspan x="24" fill="#f8f8f2">  Warehouse    </tspan>
       <tspan fill="#f8f8f2" font-weight="bold">PROD_WH</tspan>
       <tspan fill="#6272a4">  X-Large</tspan>
     </text>
-    <text class="t" y="226">
+    <text y="226" font-family="'JetBrains Mono','Courier New',monospace" font-size="13">
       <tspan x="24" fill="#f8f8f2">  Status       </tspan>
-      <tspan fill="#50fa7b">●</tspan>
+      <tspan fill="#50fa7b">&#x25CF;</tspan>
       <tspan fill="#f8f8f2"> Running</tspan>
     </text>
 
-    <text class="t" y="270">
+    <text y="270" font-family="'JetBrains Mono','Courier New',monospace" font-size="13">
       <tspan x="24" fill="#f8f8f2">  Credits      </tspan>
-      <tspan fill="#50fa7b">━━━━━━━━━━━━━━</tspan>
-      <tspan fill="#6272a4">╌╌╌╌╌╌</tspan>
+      <tspan fill="#50fa7b">&#x2501;&#x2501;&#x2501;&#x2501;&#x2501;&#x2501;&#x2501;&#x2501;&#x2501;&#x2501;&#x2501;&#x2501;&#x2501;&#x2501;</tspan>
+      <tspan fill="#6272a4">&#x254C;&#x254C;&#x254C;&#x254C;&#x254C;&#x254C;</tspan>
       <tspan fill="#f8f8f2">  </tspan>
       <tspan fill="#f8f8f2" font-weight="bold">23.45</tspan>
       <tspan fill="#f8f8f2"> / 50 cr  </tspan>
       <tspan fill="#6272a4">(46.9%)</tspan>
     </text>
 
-    <text class="t" y="314">
+    <text y="314" font-family="'JetBrains Mono','Courier New',monospace" font-size="13">
       <tspan x="24" fill="#f8f8f2">  Running      </tspan>
       <tspan fill="#f8f8f2" font-weight="bold">3</tspan>
       <tspan fill="#f8f8f2"> queries</tspan>
     </text>
 
-    <text class="t" y="380" x="24" fill="#6272a4">Next refresh in 15s — Ctrl+C to exit</text>
+    <text y="380" x="24" font-family="'JetBrains Mono','Courier New',monospace"
+          font-size="13" fill="#6272a4">Next refresh in 15s - Ctrl+C to exit</text>
 
-    <!-- blinking cursor in dashboard -->
-    <rect class="cur" x="24" y="402" width="8" height="14" fill="#6272a4"/>
+    <rect x="24" y="402" width="8" height="14" fill="#6272a4">
+      <animate attributeName="opacity" dur="1s" repeatCount="indefinite"
+               values="1;1;0;0" keyTimes="0;0.49;0.5;1"/>
+    </rect>
   </g>
+
 </svg>
