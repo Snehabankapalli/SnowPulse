@@ -1,11 +1,11 @@
 #!/bin/bash
 # SnowPulse installer
-# Usage: curl -fsSL https://raw.githubusercontent.com/Snehabankapalli/snowpulse/main/install.sh | sh
+# Usage: curl -fsSL https://raw.githubusercontent.com/Snehabankapalli/SnowPulse/master/install.sh | sh
 
 set -e
 
 INSTALL_DIR="$HOME/.snowpulse"
-SCRIPT_URL="https://raw.githubusercontent.com/Snehabankapalli/snowpulse/main/snowpulse_status.py"
+SCRIPT_URL="https://raw.githubusercontent.com/Snehabankapalli/SnowPulse/master/snowpulse_status.py"
 
 CYAN='\033[36m'
 BOLD='\033[1m'

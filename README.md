@@ -1,55 +1,44 @@
 # ❄ SnowPulse
 
-<p align="center">
-  <img src="demo.svg" alt="SnowPulse demo" width="700"/>
-</p>
+Real-time Snowflake status bar for your terminal and Claude Code.
+See warehouse state, active queries, and daily credit usage without leaving your editor.
 
-<p align="center">
-  <img src="https://img.shields.io/badge/python-3.8%2B-blue?style=flat-square&logo=python&logoColor=white"/>
-  <img src="https://img.shields.io/badge/snowflake-connector-29B5E8?style=flat-square&logo=snowflake&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Claude%20Code-status%20bar-7dcfff?style=flat-square"/>
-  <img src="https://img.shields.io/badge/license-MIT-green?style=flat-square"/>
-</p>
+![SnowPulse demo](./demo.svg)
 
-<p align="center">
-  <b>Real-time Snowflake status bar for your terminal and Claude Code.</b><br/>
-  Warehouse status, daily credits, and running queries — live, without leaving your editor.
-</p>
+## Why SnowPulse
 
----
+Snowflake engineers spend too much time context-switching into Snowsight just to check whether a warehouse is running, whether queries are active, or how much credit has been burned today.
+
+SnowPulse puts that visibility directly in your terminal or Claude Code status line.
 
 ## What it shows
 
-```
+```text
 ❄ COMPUTE_WH ● │ Credits ━━━━╌╌ 18.4/100cr │ 2 running
 ```
 
-| Metric | Detail |
-|---|---|
-| Warehouse status | Running / Suspended / Resuming with live color indicator |
-| Credits used today | Progress bar when limit is set, raw number otherwise |
-| Running queries | Only shown when queries are actively executing |
-| Stale data warning | ⚠ indicator if Snowflake is unreachable |
-
----
+- Warehouse status — Running / Suspended / Resuming with a color indicator
+- Credit usage today — Progress bar when a daily credit limit is set
+- Running queries — Only shown when queries are actively executing
+- Stale-data warning — Shows ⚠ if Snowflake is unreachable and cached data is being used
 
 ## Install
 
+### One-line install
+
 ```sh
-curl -fsSL https://raw.githubusercontent.com/Snehabankapalli/snowpulse/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/Snehabankapalli/SnowPulse/master/install.sh | sh
 ```
 
-Then run setup:
+Then run:
 
 ```sh
 snowpulse --setup
 ```
 
----
-
 ## Claude Code integration
 
-Add to `~/.claude/settings.json`:
+Add this to `~/.claude/settings.json`:
 
 ```json
 {
@@ -60,60 +49,39 @@ Add to `~/.claude/settings.json`:
 }
 ```
 
-The status bar refreshes every 30 seconds. Warehouse status is cached for 15s, credits for 5 minutes.
-
----
+SnowPulse refreshes every 30 seconds.
 
 ## Shell prompt integration
 
-Add to `~/.zshrc`:
+Add this to `~/.zshrc`:
 
 ```zsh
 RPROMPT='$(snowpulse)'
 ```
 
----
-
 ## Commands
 
 ```sh
-snowpulse                    # Output status line (default)
+snowpulse                    # Output status line
 snowpulse --dashboard        # Full-screen live dashboard
 snowpulse --setup            # First-time configuration
-snowpulse --theme ocean      # Set colour theme
-snowpulse --text-color cyan  # Set label colour
+snowpulse --theme ocean      # Set color theme
+snowpulse --text-color cyan  # Set label color
 snowpulse --show-themes      # Preview all themes
-snowpulse --show-colors      # Preview text colour options
+snowpulse --show-colors      # Preview text color options
 snowpulse --config           # Show current settings
 ```
-
----
-
-## Themes
-
-| Theme | Colors |
-|---|---|
-| `default` | Classic green → yellow → red |
-| `ocean` | Cool cyan → blue → magenta |
-| `sunset` | Warm yellow → orange → red |
-| `ember` | Gold → hot orange → bright red |
-| `frost` | Icy cyan → steel blue → white |
-| `neon` | Vivid green → yellow → red |
-| `candy` | Hot pink → purple → bright cyan |
-| `mono` | Minimal greyscale |
-
----
 
 ## Authentication
 
 SnowPulse supports three auth methods:
 
-**Password** (quickest to set up)
+**Password**
 ```json
 { "password": "your_password" }
 ```
 
-**Key pair** (recommended for production)
+**Key pair (recommended for production)**
 ```json
 {
   "private_key_path": "~/.snowflake/rsa_key.p8",
@@ -126,46 +94,43 @@ SnowPulse supports three auth methods:
 { "authenticator": "externalbrowser" }
 ```
 
----
+## Configuration
 
-## Configuration reference
+Config file location: `~/.snowpulse/config.json`
 
-| Key | Default | Description |
-|---|---|---|
-| `account` | required | Snowflake account identifier |
-| `user` | required | Username |
-| `warehouse` | required | Warehouse to monitor |
-| `database` | optional | Default database |
-| `theme` | `default` | Colour theme for progress bars |
-| `text_color` | `white` | Label and text colour |
-| `credit_limit` | none | Daily credit limit (enables progress bar) |
-| `dashboard_refresh` | `15` | Dashboard refresh interval in seconds |
+Key settings:
 
-Config lives at `~/.snowpulse/config.json`. Never commit this file — it contains credentials.
+- `account` — Snowflake account identifier
+- `user` — Username
+- `warehouse` — Warehouse to monitor
+- `database` — Optional default database
+- `theme` — Color theme for progress bars
+- `text_color` — Label and text color
+- `credit_limit` — Optional daily credit limit
+- `dashboard_refresh` — Dashboard refresh interval in seconds
 
----
+## Caching
 
-## How caching works
+SnowPulse caches results in `~/.snowpulse/cache.json` so status output stays fast.
 
-SnowPulse caches results in `~/.snowpulse/cache.json` so the status bar responds instantly:
+- Warehouse status: 15 seconds
+- Running queries: 30 seconds
+- Credits used today: 5 minutes
 
-| Data | Cache TTL |
-|---|---|
-| Warehouse status | 15 seconds |
-| Running queries | 30 seconds |
-| Credits used today | 5 minutes |
-
-When Snowflake is unreachable, stale cached data is shown with a ⚠ indicator so your workflow is never blocked.
-
----
+If Snowflake is unreachable, SnowPulse shows cached data with a ⚠ indicator.
 
 ## Requirements
 
 - Python 3.8+
-- `snowflake-connector-python` (installed automatically)
-- Snowflake account with `USAGE` on the warehouse and `SELECT` on `SNOWFLAKE.ACCOUNT_USAGE`
+- `snowflake-connector-python`
+- Snowflake account with:
+  - `USAGE` on the warehouse
+  - `SELECT` on `SNOWFLAKE.ACCOUNT_USAGE`
 
----
+## Notes
+
+SnowPulse is designed for fast operational visibility.
+Warehouse state and active query counts update quickly, while credit usage is based on Snowflake account usage views and may lag behind real-time activity.
 
 ## Built by
 
