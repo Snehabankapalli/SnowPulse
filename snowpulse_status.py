@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """
 SnowPulse - Real-time Snowflake status bar for your terminal and Claude Code.
-Author: Sneha Bankapalli
 GitHub: https://github.com/Snehabankapalli/SnowPulse
 """
 
