@@ -131,8 +131,3 @@ If Snowflake is unreachable, SnowPulse shows cached data with a ⚠ indicator.
 
 SnowPulse is designed for fast operational visibility.
 Warehouse state and active query counts update quickly, while credit usage is based on Snowflake account usage views and may lag behind real-time activity.
-
-## Built by
-
-Sneha Bankapalli — Senior Data Engineer
-[GitHub](https://github.com/Snehabankapalli) · [LinkedIn](https://www.linkedin.com/in/sneha2095/)
